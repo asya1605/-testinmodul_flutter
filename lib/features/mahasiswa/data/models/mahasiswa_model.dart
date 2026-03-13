@@ -11,14 +11,14 @@ class MahasiswaModel {
     required this.jurusan,
   });
 
-  factory MahasiswaModel.fromJson(Map<String, dynamic> json) {
-    return MahasiswaModel(
-      nama: json['nama'] ?? '',
-      nim: json['nim'] ?? '',
-      email: json['email'] ?? '',
-      jurusan: json['jurusan'] ?? '',
-    );
-  }
+factory MahasiswaModel.fromJson(Map<String, dynamic> json) {
+  return MahasiswaModel(
+    nama: json['name'] ?? '',
+    nim: json['id'].toString(),
+    email: json['email'] ?? '',
+    jurusan: "Teknik Informatika",
+  );
+}
 
   Map<String, dynamic> toJson() {
     return {

@@ -1,34 +1,25 @@
+import 'package:dio/dio.dart';
 import 'package:testinmodul/features/mahasiswa_aktif/data/models/mahasiswa_aktif_model.dart';
 
 class MahasiswaAktifRepository {
 
+  final Dio _dio = Dio();
+
   Future<List<MahasiswaAktifModel>> getMahasiswaAktifList() async {
 
-    await Future.delayed(const Duration(seconds: 1));
-
-    return [
-
-      MahasiswaAktifModel(
-        nama: "Marsha Adhia",
-        nim: "434241005",
-        semester: "4",
-        jurusan: "Teknik Informatika",
+    final response = await _dio.get(
+      'https://jsonplaceholder.typicode.com/posts',
+      options: Options(
+        headers: {
+          'Accept': 'application/json',
+        },
       ),
+    );
 
-      MahasiswaAktifModel(
-        nama: "Cindy Tiara",
-        nim: "434241037",
-        semester: "4",
-        jurusan: "Teknik Informatika",
-      ),
+    final List data = response.data;
 
-      MahasiswaAktifModel(
-        nama: "Fikri Mambu",
-        nim: "434231037",
-        semester: "6",
-        jurusan: "Teknik Informatika",
-      ),
-    ];
+    return data
+        .map((json) => MahasiswaAktifModel.fromJson(json))
+        .toList();
   }
 }
-

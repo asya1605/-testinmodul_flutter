@@ -13,10 +13,10 @@ class MahasiswaAktifModel {
 
   factory MahasiswaAktifModel.fromJson(Map<String, dynamic> json) {
     return MahasiswaAktifModel(
-      nama: json['nama'] ?? '',
-      nim: json['nim'] ?? '',
-      semester: json['semester'] ?? '',
-      jurusan: json['jurusan'] ?? '',
+      nama: json['title'] ?? '',
+      nim: json['id'].toString(),
+      semester: "4",
+      jurusan: "Teknik Informatika",
     );
   }
 
