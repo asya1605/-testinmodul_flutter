@@ -8,7 +8,7 @@ class MahasiswaRepository {
   Future<List<MahasiswaModel>> getMahasiswaList() async {
 
     final response = await _dio.get(
-      'https://jsonplaceholder.typicode.com/comments',
+      'https://jsonplaceholder.typicode.com/users',
       options: Options(
         headers: {
           'Accept': 'application/json',
